@@ -1,0 +1,515 @@
+[
+ {
+  "name": "空checks",
+  "checks": {},
+  "want_checks": {
+   "minor": false,
+   "age_limit": 18,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：qrcode、ad、blood_violence、contact；age_limit不生效（minor=false）",
+  "want_warnings": []
+ },
+ {
+  "name": "只开minor",
+  "checks": {
+   "minor": true
+  },
+  "want_checks": {
+   "minor": true,
+   "age_limit": 18,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：minor、qrcode、ad、blood_violence、contact；age_limit=18",
+  "want_warnings": []
+ },
+ {
+  "name": "显式关掉默认开的项",
+  "checks": {
+   "qrcode": false,
+   "ad": false,
+   "blood_violence": false,
+   "contact": false
+  },
+  "want_checks": {
+   "minor": false,
+   "age_limit": 18,
+   "qrcode": false,
+   "ad": false,
+   "blood_violence": false,
+   "contact": false,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：无；age_limit不生效（minor=false）",
+  "want_warnings": []
+ },
+ {
+  "name": "字符串真值",
+  "checks": {
+   "minor": "true",
+   "qrcode": "1",
+   "ad": "yes",
+   "contact": "false"
+  },
+  "want_checks": {
+   "minor": true,
+   "age_limit": 18,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": false,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：minor、qrcode、ad、blood_violence；age_limit=18",
+  "want_warnings": []
+ },
+ {
+  "name": "数字真值",
+  "checks": {
+   "minor": 1,
+   "qrcode": 0
+  },
+  "want_checks": {
+   "minor": true,
+   "age_limit": 18,
+   "qrcode": false,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：minor、ad、blood_violence、contact；age_limit=18",
+  "want_warnings": []
+ },
+ {
+  "name": "age_limit正常",
+  "checks": {
+   "minor": true,
+   "age_limit": 14
+  },
+  "want_checks": {
+   "minor": true,
+   "age_limit": 14,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：minor、qrcode、ad、blood_violence、contact；age_limit=14",
+  "want_warnings": []
+ },
+ {
+  "name": "age_limit过小",
+  "checks": {
+   "minor": true,
+   "age_limit": 3
+  },
+  "want_checks": {
+   "minor": true,
+   "age_limit": 10,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：minor、qrcode、ad、blood_violence、contact；age_limit=10",
+  "want_warnings": []
+ },
+ {
+  "name": "age_limit过大",
+  "checks": {
+   "minor": true,
+   "age_limit": 99
+  },
+  "want_checks": {
+   "minor": true,
+   "age_limit": 25,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：minor、qrcode、ad、blood_violence、contact；age_limit=25",
+  "want_warnings": []
+ },
+ {
+  "name": "age_limit小数",
+  "checks": {
+   "minor": true,
+   "age_limit": 14.6
+  },
+  "want_checks": {
+   "minor": true,
+   "age_limit": 15,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：minor、qrcode、ad、blood_violence、contact；age_limit=15",
+  "want_warnings": []
+ },
+ {
+  "name": "age_limit布尔",
+  "checks": {
+   "minor": true,
+   "age_limit": true
+  },
+  "want_checks": {
+   "minor": true,
+   "age_limit": 18,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：minor、qrcode、ad、blood_violence、contact；age_limit=18",
+  "want_warnings": []
+ },
+ {
+  "name": "age_limit字符串",
+  "checks": {
+   "minor": true,
+   "age_limit": "16"
+  },
+  "want_checks": {
+   "minor": true,
+   "age_limit": 16,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：minor、qrcode、ad、blood_violence、contact；age_limit=16",
+  "want_warnings": []
+ },
+ {
+  "name": "age_limit但minor关",
+  "checks": {
+   "age_limit": 14
+  },
+  "want_checks": {
+   "minor": false,
+   "age_limit": 14,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：qrcode、ad、blood_violence、contact；age_limit不生效（minor=false）",
+  "want_warnings": [
+   {
+    "code": "PARAM_IGNORED",
+    "field": "age_limit",
+    "message": "minor=false 时 age_limit 不生效"
+   }
+  ]
+ },
+ {
+  "name": "外链默认",
+  "checks": {
+   "external_link": true
+  },
+  "want_checks": {
+   "minor": false,
+   "age_limit": 18,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": true,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：qrcode、ad、blood_violence、contact、external_link；age_limit不生效（minor=false）",
+  "want_warnings": []
+ },
+ {
+  "name": "外链带策略",
+  "checks": {
+   "external_link": true,
+   "link_policy": {
+    "mode": "strict",
+    "action": "review",
+    "whitelist": [
+     "a.com",
+     "b.com",
+     "a.com"
+    ]
+   }
+  },
+  "want_checks": {
+   "minor": false,
+   "age_limit": 18,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": true,
+   "link_policy": {
+    "mode": "strict",
+    "action": "review",
+    "whitelist": [
+     "a.com",
+     "b.com"
+    ],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：qrcode、ad、blood_violence、contact、external_link；age_limit不生效（minor=false）",
+  "want_warnings": []
+ },
+ {
+  "name": "外链策略非法枚举",
+  "checks": {
+   "external_link": true,
+   "link_policy": {
+    "mode": "hard",
+    "action": "burn"
+   }
+  },
+  "want_checks": {
+   "minor": false,
+   "age_limit": 18,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": true,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：qrcode、ad、blood_violence、contact、external_link；age_limit不生效（minor=false）",
+  "want_warnings": [
+   {
+    "code": "PARAM_ERROR",
+    "field": "link_policy.mode",
+    "message": "非法枚举值，合法取值：strict/standard/loose"
+   },
+   {
+    "code": "PARAM_ERROR",
+    "field": "link_policy.action",
+    "message": "非法枚举值，合法取值：reject/review/pass_with_tag"
+   }
+  ]
+ },
+ {
+  "name": "外链关但传了策略",
+  "checks": {
+   "link_policy": {
+    "mode": "strict"
+   }
+  },
+  "want_checks": {
+   "minor": false,
+   "age_limit": 18,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：qrcode、ad、blood_violence、contact；age_limit不生效（minor=false）",
+  "want_warnings": [
+   {
+    "code": "PARAM_IGNORED",
+    "field": "link_policy",
+    "message": "external_link=false 时 link_policy 不生效"
+   }
+  ]
+ },
+ {
+  "name": "qrcode显式null",
+  "checks": {
+   "qrcode": null
+  },
+  "want_checks": {
+   "minor": false,
+   "age_limit": 18,
+   "qrcode": false,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：ad、blood_violence、contact；age_limit不生效（minor=false）",
+  "want_warnings": []
+ },
+ {
+  "name": "minor显式null",
+  "checks": {
+   "minor": null
+  },
+  "want_checks": {
+   "minor": false,
+   "age_limit": 18,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：qrcode、ad、blood_violence、contact；age_limit不生效（minor=false）",
+  "want_warnings": []
+ },
+ {
+  "name": "age_limit显式null",
+  "checks": {
+   "minor": true,
+   "age_limit": null
+  },
+  "want_checks": {
+   "minor": true,
+   "age_limit": 18,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：minor、qrcode、ad、blood_violence、contact；age_limit=18",
+  "want_warnings": []
+ },
+ {
+  "name": "minor关且age_limit为null",
+  "checks": {
+   "age_limit": null
+  },
+  "want_checks": {
+   "minor": false,
+   "age_limit": 18,
+   "qrcode": true,
+   "ad": true,
+   "blood_violence": true,
+   "contact": true,
+   "external_link": false,
+   "link_policy": {
+    "mode": "standard",
+    "action": "reject",
+    "whitelist": [],
+    "blacklist": []
+   }
+  },
+  "want_summary": "执行审核项：qrcode、ad、blood_violence、contact；age_limit不生效（minor=false）",
+  "want_warnings": []
+ }
+]

@@ -1,0 +1,24 @@
+{
+  "2": {
+    "class_type": "SAAudit",
+    "inputs": {
+      "text": "",
+      "minor": false,
+      "qrcode": false,
+      "ad": false,
+      "blood_violence": false,
+      "contact": false,
+      "external_link": false,
+      "age_limit": 18,
+      "model_base_url": "http://127.0.0.1:8009",
+      "model_name": "PanShi-Audit0.2-12B",
+      "image_urls": "",
+      "video_url": "",
+      "checks_json": "",
+      "request_json": "{\"text\": \"加微信 abc123\", \"images\": [\"https://example.com/a.jpg\"], \"video\": \"https://example.com/v.mp4\", \"checks\": {\"contact\": true, \"minor\": true, \"age_limit\": 18}}"
+    },
+    "_meta": {
+      "title": "PanShi 内容审核"
+    }
+  }
+}

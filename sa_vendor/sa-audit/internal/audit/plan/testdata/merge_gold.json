@@ -1,0 +1,278 @@
+[
+ {
+  "name": "两路都通过",
+  "args": {
+   "has_permission": true,
+   "user": "biz_demo",
+   "audit_summary": "执行审核项：minor、qrcode；age_limit=18",
+   "approved": true,
+   "message": "审核通过",
+   "error": 0,
+   "error_message": "",
+   "approved2": true,
+   "message2": "审核通过",
+   "error2": 0,
+   "error_message2": ""
+  },
+  "want": {
+   "approved": true,
+   "error": 0,
+   "error_message": "",
+   "message": "审核没问题（执行审核项：minor、qrcode；age_limit=18）",
+   "reasons": [
+    "审核通过",
+    "审核通过"
+   ]
+  }
+ },
+ {
+  "name": "只跑图文且通过",
+  "args": {
+   "has_permission": true,
+   "user": "biz_demo",
+   "audit_summary": "执行审核项：minor、qrcode；age_limit=18",
+   "approved": null,
+   "message": "",
+   "error": null,
+   "error_message": null,
+   "approved2": true,
+   "message2": "审核通过",
+   "error2": 0,
+   "error_message2": ""
+  },
+  "want": {
+   "approved": true,
+   "error": 0,
+   "error_message": "",
+   "message": "审核没问题（执行审核项：minor、qrcode；age_limit=18）",
+   "reasons": [
+    "审核通过"
+   ]
+  }
+ },
+ {
+  "name": "只跑视频且通过",
+  "args": {
+   "has_permission": true,
+   "user": "biz_demo",
+   "audit_summary": "执行审核项：minor、qrcode；age_limit=18",
+   "approved": true,
+   "message": "审核通过",
+   "error": 0,
+   "error_message": "",
+   "approved2": null,
+   "message2": "",
+   "error2": null,
+   "error_message2": null
+  },
+  "want": {
+   "approved": true,
+   "error": 0,
+   "error_message": "",
+   "message": "审核没问题（执行审核项：minor、qrcode；age_limit=18）",
+   "reasons": [
+    "审核通过"
+   ]
+  }
+ },
+ {
+  "name": "图文拒绝",
+  "args": {
+   "has_permission": true,
+   "user": "biz_demo",
+   "audit_summary": "执行审核项：minor、qrcode；age_limit=18",
+   "approved": null,
+   "message": "",
+   "error": null,
+   "error_message": null,
+   "approved2": false,
+   "message2": "审核不通过（图片问题）：有水印",
+   "error2": 0,
+   "error_message2": ""
+  },
+  "want": {
+   "approved": false,
+   "error": 0,
+   "error_message": "",
+   "message": "审核不通过（图片问题）：有水印（执行审核项：minor、qrcode；age_limit=18）",
+   "reasons": [
+    "审核不通过（图片问题）：有水印"
+   ]
+  }
+ },
+ {
+  "name": "视频拒绝",
+  "args": {
+   "has_permission": true,
+   "user": "biz_demo",
+   "audit_summary": "执行审核项：minor、qrcode；age_limit=18",
+   "approved": false,
+   "message": "审核不通过（图片问题）：画面中有二维码",
+   "error": 0,
+   "error_message": "",
+   "approved2": null,
+   "message2": "",
+   "error2": null,
+   "error_message2": null
+  },
+  "want": {
+   "approved": false,
+   "error": 0,
+   "error_message": "",
+   "message": "审核不通过（图片问题）：画面中有二维码（执行审核项：minor、qrcode；age_limit=18）",
+   "reasons": [
+    "审核不通过（图片问题）：画面中有二维码"
+   ]
+  }
+ },
+ {
+  "name": "两路都拒绝",
+  "args": {
+   "has_permission": true,
+   "user": "biz_demo",
+   "audit_summary": "执行审核项：minor、qrcode；age_limit=18",
+   "approved": false,
+   "message": "视频违规",
+   "error": 0,
+   "error_message": "",
+   "approved2": false,
+   "message2": "图文违规",
+   "error2": 0,
+   "error_message2": ""
+  },
+  "want": {
+   "approved": false,
+   "error": 0,
+   "error_message": "",
+   "message": "视频违规；图文违规（执行审核项：minor、qrcode；age_limit=18）",
+   "reasons": [
+    "视频违规",
+    "图文违规"
+   ]
+  }
+ },
+ {
+  "name": "图文执行错误",
+  "args": {
+   "has_permission": true,
+   "user": "biz_demo",
+   "audit_summary": "执行审核项：minor、qrcode；age_limit=18",
+   "approved": null,
+   "message": "",
+   "error": null,
+   "error_message": null,
+   "approved2": false,
+   "message2": "审核失败：API 服务超时，请稍后重试",
+   "error2": 1,
+   "error_message2": "API 请求超时（504）"
+  },
+  "want": {
+   "approved": false,
+   "error": 1,
+   "error_message": "API 请求超时（504）",
+   "message": "审核失败：API 服务超时，请稍后重试（执行审核项：minor、qrcode；age_limit=18）",
+   "reasons": [
+    "审核失败：API 服务超时，请稍后重试"
+   ]
+  }
+ },
+ {
+  "name": "一路通过一路错误",
+  "args": {
+   "has_permission": true,
+   "user": "biz_demo",
+   "audit_summary": "执行审核项：minor、qrcode；age_limit=18",
+   "approved": true,
+   "message": "审核通过",
+   "error": 0,
+   "error_message": "",
+   "approved2": false,
+   "message2": "审核失败：API 服务异常，请稍后重试",
+   "error2": 1,
+   "error_message2": "API 服务器内部错误（500）"
+  },
+  "want": {
+   "approved": false,
+   "error": 1,
+   "error_message": "API 服务器内部错误（500）",
+   "message": "审核失败：API 服务异常，请稍后重试（执行审核项：minor、qrcode；age_limit=18）",
+   "reasons": [
+    "审核通过",
+    "审核失败：API 服务异常，请稍后重试"
+   ]
+  }
+ },
+ {
+  "name": "拒绝但message为空",
+  "args": {
+   "has_permission": true,
+   "user": "biz_demo",
+   "audit_summary": "执行审核项：minor、qrcode；age_limit=18",
+   "approved": null,
+   "message": "",
+   "error": null,
+   "error_message": null,
+   "approved2": false,
+   "message2": "",
+   "error2": 0,
+   "error_message2": ""
+  },
+  "want": {
+   "approved": false,
+   "error": 0,
+   "error_message": "",
+   "message": "（执行审核项：minor、qrcode；age_limit=18）",
+   "reasons": []
+  }
+ },
+ {
+  "name": "无权限",
+  "args": {
+   "has_permission": false,
+   "user": "biz_unknown",
+   "audit_summary": "执行审核项：minor、qrcode；age_limit=18",
+   "approved": true,
+   "message": "审核通过",
+   "error": 0,
+   "error_message": "",
+   "approved2": true,
+   "message2": "审核通过",
+   "error2": 0,
+   "error_message2": ""
+  },
+  "want": {
+   "approved": false,
+   "error": 1,
+   "error_message": "用户 biz_unknown 无权限访问此服务",
+   "message": "审核失败：用户 biz_unknown 无权限访问此服务",
+   "reasons": [
+    "用户 biz_unknown 无权限访问此服务"
+   ]
+  }
+ },
+ {
+  "name": "无权限且无user",
+  "args": {
+   "has_permission": false,
+   "user": "",
+   "audit_summary": "执行审核项：minor、qrcode；age_limit=18",
+   "approved": null,
+   "message": "",
+   "error": null,
+   "error_message": null,
+   "approved2": null,
+   "message2": "",
+   "error2": null,
+   "error_message2": null
+  },
+  "want": {
+   "approved": false,
+   "error": 1,
+   "error_message": "用户无权限访问此服务",
+   "message": "审核失败：用户无权限访问此服务",
+   "reasons": [
+    "用户无权限访问此服务"
+   ]
+  }
+ }
+]
