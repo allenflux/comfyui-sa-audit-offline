@@ -1,3 +1,89 @@
+# sa audit
+
+把文本、图片链接或视频链接提交给配置的审核模型服务，按所选检查项返回报告、通过标记和说明。运行前需要配置可访问的服务地址和模型名。
+
+[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[原版说明](#original)
+
+## 使用示例
+
+```mermaid
+flowchart LR
+    A["配置模型服务地址与名称"] --> B["提交文本或媒体链接"] --> C["选择审核项并执行"] --> D["检查通过标记与报告"]
+    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
+    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
+    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+```
+
+## 安装与定位
+
+接口参考版本 **1.0.4**　·　**1** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
+
+在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+
+```bash
+comfy node install comfyui-sa-audit-offline@1.0.4 --mode local --no-deps --exit-on-fail
+```
+
+重启 ComfyUI 后，在画布上双击并搜索 **PanShi 内容审核**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+
+<a name="catalog"></a>
+
+## 节点索引
+
+点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+
+| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
+|:---|:---|---:|:---|
+| [PanShi 内容审核](#node-1) | `SAAudit` | 10 / 4 | `STRING` · `BOOLEAN` |
+
+<a name="node-1"></a>
+
+### PanShi 内容审核
+
+工作流标识 `SAAudit`　·　菜单 `内容审核`
+
+```mermaid
+flowchart LR
+    N["PanShi 内容审核"]
+    A["ad · BOOLEAN<br/>age_limit · INT<br/>blood_violence · BOOLEAN<br/>contact · BOOLEAN<br/>另有 6 项"] -->|必填| N
+    B["checks_json · STRING<br/>image_urls · STRING<br/>request_json · STRING<br/>video_url · STRING"] -->|可选| N
+    N -->|输出| Z["report · STRING<br/>passed · BOOLEAN<br/>message · STRING"]
+    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
+    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    style B fill:#fef3c7,stroke:#d97706,color:#78350f
+    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+```
+
+| 方向 | 端口或参数 | 数据类型 | 说明或取值 |
+|:---|:---|:---|:---|
+| 必填 | `ad` | `BOOLEAN` | 布尔值 |
+| 必填 | `age_limit` | `INT` | 10 ～ 25 |
+| 必填 | `blood_violence` | `BOOLEAN` | 布尔值 |
+| 必填 | `contact` | `BOOLEAN` | 布尔值 |
+| 必填 | `external_link` | `BOOLEAN` | 布尔值 |
+| 必填 | `minor` | `BOOLEAN` | 布尔值 |
+| 必填 | `model_base_url` | `STRING` | 文本 |
+| 必填 | `model_name` | `STRING` | 文本 |
+| 必填 | `qrcode` | `BOOLEAN` | 布尔值 |
+| 必填 | `text` | `STRING` | 文本 |
+| 可选 | `checks_json` | `STRING` | 文本 |
+| 可选 | `image_urls` | `STRING` | 文本 |
+| 可选 | `request_json` | `STRING` | 文本 |
+| 可选 | `video_url` | `STRING` | 文本 |
+| 输出 1 | `report` | `STRING` | 文本 |
+| 输出 2 | `passed` | `BOOLEAN` | 布尔值 |
+| 输出 3 | `message` | `STRING` | 文本 |
+
+可作为工作流执行终点。
+
+<a name="original"></a>
+
+## 原版说明
+
+<details>
+<summary>展开查看原有文档、来源与版本说明</summary>
+
 # comfyui-sa-audit-offline
 
 ComfyUI 的 `SAAudit` 节点审核文本、图片和视频。首次执行时，节点启动包内的 `bin/sa-audit`，通过本机回环地址调用审核服务。这个 Go 程序负责输入解析、媒体处理和审核结果归并。ZIP 中的程序是为 Linux x86-64 构建的静态可执行文件，目标机解压即可运行，无需安装 Go。
@@ -28,3 +114,6 @@ ComfyUI 的 `SAAudit` 节点审核文本、图片和视频。首次执行时，�
 GOOS=linux GOARCH=arm64 ./build_binary.sh /tmp/sa-audit-linux-arm64
 export SA_AUDIT_BIN=/opt/comfy-tools/sa-audit-linux-arm64
 ```
+
+
+</details>
