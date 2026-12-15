@@ -1,40 +1,62 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="SA Audit · 调用审核服务检查文本与媒体并生成报告"></h1>
+# SA Audit
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-把文本、图片链接或视频链接提交给配置的审核模型服务，按所选检查项返回报告、通过标记和说明。运行前需要配置可访问的服务地址和模型名。
+## 简介
 
-## 使用示例
+把文本、图片链接或视频链接提交给配置的审核模型服务，按所选检查项返回报告、通过标记和说明。
 
-![配置模型服务地址与名称 → 提交文本或媒体链接 → 选择审核项并执行 → 检查通过标记与报告](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 支持审核文本、图片链接和视频链接
+- 可单独启用广告、联系方式、二维码和外链检查
+- 分别输出审核报告、通过标记和说明
+
+<a name="catalog"></a>
+
+[查看参数与接线图](#ports)
+
+## 示例
+
+<details>
+<summary>提交内容并查看审核报告</summary>
+
+相关节点　[PanShi 内容审核](#node-1)
+
+![提交内容并查看审核报告](docs-cn/art/workflow.svg)
+
+![PanShi 内容审核 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [PanShi 内容审核](#node-1)。
+
+先填写可访问的审核服务地址和模型名，再提交文本、图片链接或视频链接。根据所选检查项返回的报告和说明，核对通过标记。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**1** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-sa-audit-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **PanShi 内容审核**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `PanShi 内容审核`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [PanShi 内容审核](#node-1) | `SAAudit` | 10 / 4 | `STRING` · `BOOLEAN` |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### PanShi 内容审核
+<details>
+<summary>PanShi 内容审核</summary>
 
 工作流标识 `SAAudit`　·　菜单 `内容审核`
 
@@ -62,13 +84,13 @@ comfy node install comfyui-sa-audit-offline@1.0.4 --mode local --no-deps --exit-
 
 可作为工作流执行终点。
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
